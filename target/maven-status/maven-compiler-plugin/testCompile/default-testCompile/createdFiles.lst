@@ -1,0 +1,5 @@
+com/ai/crud/service/EntitySpecParserTest.class
+com/ai/crud/agents/GeneratedProductCompilationTest.class
+com/ai/crud/agents/CodeGeneratorAgentTest.class
+com/ai/crud/agents/RAGContextAgentTest.class
+com/ai/crud/controller/GeneratorControllerTest.class

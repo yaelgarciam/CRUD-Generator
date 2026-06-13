@@ -1,0 +1,5 @@
+[ {
+  "source" : "java-conventions.txt",
+  "text" : "All entities use @Entity.",
+  "embedding" : [ ]
+} ]

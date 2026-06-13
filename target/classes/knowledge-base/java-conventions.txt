@@ -1,0 +1,8 @@
+Package structure: com.ai.crud.entity, com.ai.crud.repository, com.ai.crud.service, com.ai.crud.controller.
+All entities must use @Entity and @Table(name = "...") annotations.
+Use Long as the primary key type with @Id and @GeneratedValue(strategy = GenerationType.AUTO).
+Repositories extend JpaRepository<Entity, Long>.
+Service classes are annotated with @Service and @Transactional.
+Controllers use @RestController and @RequestMapping("/api/v1/{entity}").
+Controllers should expose POST, GET all, GET by id, PUT, and DELETE endpoints.
+Services should validate null inputs and throw EntityNotFoundException when an id does not exist.

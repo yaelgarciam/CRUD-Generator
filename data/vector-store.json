@@ -1,0 +1,25 @@
+[ {
+  "source" : "java-conventions.txt",
+  "text" : "Package structure: com.ai.crud.entity, com.ai.crud.repository, com.ai.crud.service, com.ai.crud.controller.\nAll entities must use @Entity and @Table(name = \"...\") annotations.\nUse Long as the primary key type with @Id and @GeneratedValue(strategy = GenerationType.AUTO).\nRepositories extend JpaRepository<Entity, Long>.\nService classes are annotated with @Service and @Transactional.\nControllers use @RestController and @RequestMapping(\"/api/v1/{entity}\").\nControllers should expose POST, GET all, GE",
+  "embedding" : [ ]
+}, {
+  "source" : "java-conventions.txt",
+  "text" : "ty}\").\nControllers should expose POST, GET all, GET by id, PUT, and DELETE endpoints.\nServices should validate null inputs and throw EntityNotFoundException when an id does not exist.",
+  "embedding" : [ ]
+}, {
+  "source" : "existing-entities.txt",
+  "text" : "Existing entity: Customer\nFields: id (Long), name (String), email (String), phone (String), createdAt (LocalDateTime)\n\nExisting entity: Order\nFields: id (Long), customer (Customer FK), total (BigDecimal), status (Enum: PENDING/SHIPPED/DELIVERED)\n\nExisting entity: Product\nFields: id (Long), name (String), price (BigDecimal), category (String), stockQuantity (Integer)\n\nExisting entity: Supplier\nFields: id (Long), name (String), email (String), phone (String), activeStatus (Boolean)\n\nExisting entit",
+  "embedding" : [ ]
+}, {
+  "source" : "existing-entities.txt",
+  "text" : "e (String), activeStatus (Boolean)\n\nExisting entity: Invoice\nFields: id (Long), number (String), totalAmount (BigDecimal), dueDate (LocalDateTime), status (String)",
+  "embedding" : [ ]
+}, {
+  "source" : "existing-entities.txt",
+  "text" : "Existing entity: Product\nFields: id (Long), name (String), price (BigDecimal), category (String), stockQuantity (Integer)\n",
+  "embedding" : [ ]
+}, {
+  "source" : "existing-entities.txt",
+  "text" : "Existing entity: Book\nFields: id (Long), title (String), author (String), publishedDate (LocalDateTime), isbn (String), price (BigDecimal)\n",
+  "embedding" : [ ]
+} ]

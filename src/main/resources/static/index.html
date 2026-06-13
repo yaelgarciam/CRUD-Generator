@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CRUD Generator Agent</title>
+    <style>
+        :root {
+            --bg: #f6f7f9;
+            --panel: #ffffff;
+            --ink: #15202b;
+            --muted: #52616f;
+            --accent: #146c94;
+            --line: #d9e1e8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+        }
+        header {
+            padding: 24px 32px;
+            background: #ffffff;
+            border-bottom: 1px solid var(--line);
+        }
+        h1 { margin: 0 0 6px; font-size: 26px; }
+        p { color: var(--muted); margin: 0; }
+        main {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 20px;
+            padding: 24px 32px;
+        }
+        section {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 18px;
+        }
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            resize: vertical;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            font: inherit;
+        }
+        button {
+            margin-top: 14px;
+            width: 100%;
+            border: 0;
+            border-radius: 6px;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            padding: 12px 14px;
+            cursor: pointer;
+        }
+        button:disabled { opacity: .65; cursor: wait; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        pre {
+            min-height: 220px;
+            max-height: 420px;
+            overflow: auto;
+            padding: 14px;
+            border-radius: 6px;
+            background: #0f1720;
+            color: #eef6ff;
+            white-space: pre-wrap;
+            font-size: 13px;
+        }
+        h2 { margin: 0 0 12px; font-size: 18px; }
+        .status { margin-top: 12px; min-height: 22px; }
+        @media (max-width: 900px) {
+            main { grid-template-columns: 1fr; padding: 16px; }
+            .grid { grid-template-columns: 1fr; }
+            header { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>CRUD Generator Agent with RAG</h1>
+    <p>Genera entidad, repositorio, servicio, controlador, pruebas y archivos guardados desde una descripción.</p>
+</header>
+<main>
+    <section>
+        <label for="description">Descripción de la entidad</label>
+        <textarea id="description">A Product with name, price, category, and stock quantity</textarea>
+        <button id="generate">Generar CRUD</button>
+        <p class="status" id="status"></p>
+    </section>
+    <section>
+        <h2>Resultado</h2>
+        <div class="grid">
+            <div>
+                <strong>Contexto RAG</strong>
+                <pre id="context"></pre>
+            </div>
+            <div>
+                <strong>Archivos guardados</strong>
+                <pre id="files"></pre>
+            </div>
+            <div>
+                <strong>Entidad</strong>
+                <pre id="entity"></pre>
+            </div>
+            <div>
+                <strong>Prueba generada</strong>
+                <pre id="tests"></pre>
+            </div>
+        </div>
+    </section>
+</main>
+<script>
+    const button = document.querySelector("#generate");
+    const status = document.querySelector("#status");
+
+    button.addEventListener("click", async () => {
+        button.disabled = true;
+        status.textContent = "Generando...";
+        try {
+            const response = await fetch("/api/generator/generate", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({entityDescription: document.querySelector("#description").value})
+            });
+            const data = await response.json();
+            document.querySelector("#context").textContent = data.retrievedContext || "";
+            document.querySelector("#files").textContent = (data.savedFiles || []).join("\n");
+            document.querySelector("#entity").textContent = data.crud?.entityCode || "";
+            document.querySelector("#tests").textContent = data.serviceTests || "";
+            status.textContent = "Listo.";
+        } catch (error) {
+            status.textContent = "No se pudo generar. Revisa que la aplicación esté encendida.";
+        } finally {
+            button.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>

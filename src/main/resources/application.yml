@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: crud-generator-agent
+  datasource:
+    url: jdbc:h2:mem:crud-generator;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+crud-generator:
+  output-dir: src/generated
+  vector-store-file: data/vector-store.json
+  ollama:
+    base-url: http://localhost:11434
+    chat-model: qwen2.5:3b
+    embedding-model: nomic-embed-text
+    timeout-seconds: 180

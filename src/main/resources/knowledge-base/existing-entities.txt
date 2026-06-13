@@ -1,0 +1,17 @@
+Existing entity: Customer
+Fields: id (Long), name (String), email (String), phone (String), createdAt (LocalDateTime)
+
+Existing entity: Order
+Fields: id (Long), customer (Customer FK), total (BigDecimal), status (Enum: PENDING/SHIPPED/DELIVERED)
+
+Existing entity: Product
+Fields: id (Long), name (String), price (BigDecimal), category (String), stockQuantity (Integer)
+
+Existing entity: Supplier
+Fields: id (Long), name (String), email (String), phone (String), activeStatus (Boolean)
+
+Existing entity: Invoice
+Fields: id (Long), number (String), totalAmount (BigDecimal), dueDate (LocalDateTime), status (String)
+
+Existing entity: Book
+Fields: id (Long), title (String), author (String), publishedDate (LocalDateTime), isbn (String), price (BigDecimal)
